@@ -18,6 +18,7 @@
             --gold-hover: #FFD147;
             --mint-green: #2EC4B6;
             --mint-bg: rgba(46, 196, 182, 0.12);
+            --blue-accent: #3B82F6;
             --text-light: #F8FAFC;
             --text-muted: #94A3B8;
             --warning-bg: rgba(239, 68, 68, 0.12);
@@ -57,28 +58,48 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 12px;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        /* Glass Effect Behind Logo */
+        .logo-glass-box {
+            width: 84px;
+            height: 84px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
         }
 
         .app-logo {
-            width: 68px;
-            height: 68px;
-            border-radius: 18px;
+            width: 100%;
+            height: 100%;
+            border-radius: 17px;
             object-fit: cover;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-            border: 2px solid var(--gold-primary);
             background-color: var(--navy-card);
         }
 
         .brand-title {
             font-family: 'Poppins', sans-serif;
-            font-size: 2rem;
+            font-size: 2.1rem;
             font-weight: 700;
-            background: linear-gradient(90deg, var(--gold-primary), var(--mint-green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
             letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .brand-money {
+            color: #FFFFFF;
+        }
+
+        .brand-planner {
+            color: var(--blue-accent);
         }
 
         .tagline {
@@ -306,7 +327,12 @@
 
         @media (max-width: 600px) {
             .brand-title {
-                font-size: 1.65rem;
+                font-size: 1.7rem;
+            }
+            .logo-glass-box {
+                width: 74px;
+                height: 74px;
+                border-radius: 20px;
             }
             .latest-card, .section-box {
                 padding: 20px;
@@ -323,9 +349,13 @@
     <header>
         <div class="container">
             <div class="logo-wrapper">
-                <!-- আপনার লোগো ফাইলের নাম logo.png হিসেবে রাখলে এখানে অটোমেটিক দেখাবে -->
-                <img src="logo.png" alt="Money Planner Logo" class="app-logo" onerror="this.style.display='none'">
-                <h1 class="brand-title">Money Planner</h1>
+                <!-- লোগো ফাইলটি index.html এর একই ফোল্ডারে logo.png নামে রাখুন -->
+                <div class="logo-glass-box">
+                    <img src="logo.png" alt="Money Planner Logo" class="app-logo" onerror="this.style.display='none'">
+                </div>
+                <h1 class="brand-title">
+                    <span class="brand-money">Money</span> <span class="brand-planner">Planner</span>
+                </h1>
             </div>
             <p class="tagline">আপনার দৈনন্দিন আয়-ব্যয়, সঞ্চয় এবং বাজেট পরিকল্পনার স্মার্ট ও সহজ সমাধান।</p>
         </div>
