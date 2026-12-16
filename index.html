@@ -1,355 +1,220 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Money Planner - Official App Updates & Download</title>
-    <!-- Google Fonts: Hind Siliguri for clean Bangla & Poppins for English -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --navy-dark: #0A192F;
-            --navy-card: #112240;
-            --navy-light: #1D3557;
-            --gold-primary: #F4B400;
-            --gold-hover: #FFD147;
-            --mint-green: #2EC4B6;
-            --mint-bg: rgba(46, 196, 182, 0.12);
-            --blue-accent: #3B82F6;
-            --text-light: #F8FAFC;
-            --text-muted: #94A3B8;
-            --warning-bg: rgba(239, 68, 68, 0.12);
-            --warning-border: #EF4444;
-            --warning-text: #FCA5A5;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Planner - Official App Updates & Download</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A192F;--panel:rgba(17,34,64,.72);--line:rgba(148,180,255,.14);--gold:#F4B400;--mint:#2EC4B6;--blue:#3B82F6;--text:#F8FAFC;--muted:#94A3B8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hind Siliguri','Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.wrap{max-width:760px;margin:auto;padding:0 18px}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* ওপেনিং অ্যানিমেশন */
+#splash{position:fixed;inset:0;z-index:50;background:#071222;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;animation:bye .6s 2.1s forwards}
+.orbit{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.orbit::before,.orbit::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--gold);border-right-color:var(--blue);animation:spin 1.2s linear infinite}
+.orbit::after{inset:14px;border-top-color:var(--mint);animation-direction:reverse}
+.orbit img{width:80px;height:80px;border-radius:20px;animation:pop .8s cubic-bezier(.2,1.6,.4,1) both}
+.load{width:180px;height:4px;border-radius:9px;background:#1D3557;overflow:hidden}
+.load i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--mint),var(--gold));animation:fill 2s ease forwards}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes fill{from{width:0}to{width:100%}}
 
-        body {
-            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
-            background-color: var(--navy-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-            padding-bottom: 40px;
-        }
+/* হেডার (লোগো ও নাম আগের মতো) */
+header{padding:35px 0 10px;text-align:center}
+.logo-glass-box{width:88px;height:88px;margin:0 auto 14px;border-radius:24px;background:rgba(255,255,255,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 28px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.25);padding:8px}
+.app-logo{width:100%;height:100%;border-radius:17px;object-fit:cover;background:#112240}
+h1{font-family:'Poppins',sans-serif;font-size:2.1rem;letter-spacing:-.5px;line-height:1.15;margin-bottom:10px}
+h1 span+span{color:var(--blue)}
+.tagline{color:var(--muted);max-width:550px;margin:auto}
 
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ad-slot{margin-top:22px;min-height:90px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
 
-        /* Header Section */
-        header {
-            background: linear-gradient(180deg, #071222 0%, var(--navy-dark) 100%);
-            padding: 35px 0 25px;
-            text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
+/* লেটেস্ট কার্ড: ঘূর্ণায়মান বর্ডার */
+.hero{position:relative;margin-top:24px;border-radius:26px;padding:2px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-60%;background:conic-gradient(transparent 55%,var(--mint),var(--blue),var(--gold),transparent);animation:spin 6s linear infinite}
+.hero>div{position:relative;background:#0f213d;border-radius:24px;padding:24px;text-align:center}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-weight:600;font-size:.92rem}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--mint);animation:ping 1.6s infinite}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(46,196,182,.7)}to{box-shadow:0 0 0 10px transparent}}
+h2{font-family:'Poppins',sans-serif;font-size:1.6rem;margin:8px 0 2px}
+.updated{color:var(--muted);font-size:.95rem}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;border-block:1px solid var(--line)}
+.specs div{padding:10px 4px;color:var(--muted);font-size:.85rem}
+.specs b{display:block;color:var(--text);font-size:1.05rem}
 
-        /* লোগো উপরে এবং নাম নিচে রাখার জন্য flex-direction: column */
-        .logo-wrapper {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 12px;
-        }
+/* ডাউনলোড বাটন */
+.dl{position:relative;display:flex;align-items:center;gap:14px;padding:10px;border-radius:60px;overflow:hidden;text-decoration:none;text-align:left;color:#0A192F;background:linear-gradient(110deg,#E09F00,#FFD147,#F4B400,#E09F00);background-size:250% 100%;animation:flow 4s linear infinite,glow 2s ease-in-out infinite;transition:transform .15s}
+.dl:active{transform:scale(.96)}
+.dl-icon{flex:none;width:54px;height:54px;border-radius:50%;background:#0A192F;display:grid;place-items:center;overflow:hidden}
+.dl-icon svg{width:26px;height:26px;stroke:#FFD147;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arrow{animation:drop 1.3s ease-in-out infinite}
+.dl b{display:block;font-size:1.2rem;line-height:1.35}
+.dl small{font-weight:600}
+.dl::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:0;background:#0A192F}
+.dl.go::after{animation:fill 2s ease forwards}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;pointer-events:none;animation:ripple .7s ease-out forwards}
+@keyframes flow{to{background-position:-250% 0}}
+@keyframes glow{50%{box-shadow:0 0 30px rgba(244,180,0,.65)}}
+@keyframes drop{0%{transform:translateY(-9px);opacity:0}40%,65%{transform:none;opacity:1}100%{transform:translateY(9px);opacity:0}}
+@keyframes ripple{to{transform:scale(30);opacity:0}}
+.note{margin-top:16px;font-size:.95rem;color:#CBD5E1}
 
-        /* Glass Effect Behind Logo */
-        .logo-glass-box {
-            width: 88px;
-            height: 88px;
-            border-radius: 24px;
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-        }
+h3{color:var(--gold);font-size:1.3rem;margin-bottom:14px}
+ul{list-style:none}
+.features li{padding:12px 0;border-top:1px solid var(--line);color:#CBD5E1}
+.features b{display:block;color:var(--text)}
 
-        .app-logo {
-            width: 100%;
-            height: 100%;
-            border-radius: 17px;
-            object-fit: cover;
-            background-color: var(--navy-card);
-        }
-
-        .brand-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: 2.1rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            line-height: 1.15;
-        }
-
-        .brand-money {
-            color: #FFFFFF;
-        }
-
-        .brand-planner {
-            color: var(--blue-accent);
-        }
-
-        .tagline {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 550px;
-            margin: 0 auto;
-        }
-
-        /* Ad Slot Styling */
-        .ad-slot {
-            margin: 25px 0;
-            background-color: rgba(255, 255, 255, 0.03);
-            border: 1px dashed rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
-            min-height: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            text-align: center;
-            padding: 10px;
-        }
-
-        /* Latest Version Card */
-        .latest-card {
-            background-color: var(--navy-card);
-            border-radius: 20px;
-            padding: 30px;
-            margin-top: 25px;
-            border: 1px solid rgba(46, 196, 182, 0.35);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-            position: relative;
-        }
-
-        .badge-latest {
-            display: inline-block;
-            background-color: var(--mint-bg);
-            color: var(--mint-green);
-            border: 1px solid var(--mint-green);
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 4px 14px;
-            border-radius: 50px;
-            margin-bottom: 15px;
-        }
-
-        .version-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 18px;
-        }
-
-        .version-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.65rem;
-            font-weight: 700;
-            color: #FFFFFF;
-        }
-
-        .version-meta {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-        }
-
-        .recommendation-note {
-            background-color: rgba(46, 196, 182, 0.08);
-            border-left: 4px solid var(--mint-green);
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-size: 0.98rem;
-            color: #E2E8F0;
-            margin-bottom: 24px;
-        }
-
-        .btn-download-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            background: linear-gradient(135deg, var(--gold-primary), #E09F00);
-            color: #0A192F;
-            font-size: 1.15rem;
-            font-weight: 700;
-            text-decoration: none;
-            padding: 16px 28px;
-            border-radius: 14px;
-            box-shadow: 0 6px 20px rgba(244, 180, 0, 0.3);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .btn-download-primary:hover {
-            transform: translateY(-2px);
-            background: linear-gradient(135deg, var(--gold-hover), var(--gold-primary));
-            box-shadow: 0 10px 25px rgba(244, 180, 0, 0.45);
-        }
-
-        /* Changelog Section */
-        .section-box {
-            background-color: var(--navy-card);
-            border-radius: 18px;
-            padding: 26px;
-            margin-top: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.07);
-        }
-
-        .section-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--gold-primary);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .changelog-list {
-            list-style: none;
-        }
-
-        .changelog-list li {
-            position: relative;
-            padding-left: 24px;
-            margin-bottom: 10px;
-            color: #E2E8F0;
-            font-size: 1rem;
-        }
-
-        .changelog-list li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--mint-green);
-            font-weight: bold;
-        }
-
-        /* App Description */
-        .app-desc {
-            color: #CBD5E1;
-            font-size: 1rem;
-            line-height: 1.75;
-        }
-
-        /* Old Versions Section */
-        .old-version-item {
-            background-color: rgba(10, 25, 47, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 18px;
-        }
-
-        .old-version-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .old-version-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .old-ver-name {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: #E2E8F0;
-        }
-
-        .old-ver-date {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            display: block;
-        }
-
-        .btn-download-old {
-            display: inline-block;
-            padding: 8px 18px;
-            background-color: transparent;
-            color: var(--gold-primary);
-            border: 1px solid var(--gold-primary);
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .btn-download-old:hover {
-            background-color: rgba(244, 180, 0, 0.12);
-        }
-
-        /* Warning Box under Old Versions */
-        .old-warning-box {
-            background-color: var(--warning-bg);
-            border-left: 3px solid var(--warning-border);
-            padding: 12px 14px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            color: var(--warning-text);
-            line-height: 1.55;
-        }
-
-        .old-warning-box strong {
-            color: #F87171;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 600px) {
-            .brand-title {
-                font-size: 1.75rem;
-            }
-            .logo-glass-box {
-                width: 78px;
-                height: 78px;
-                border-radius: 20px;
-            }
-            .latest-card, .section-box {
-                padding: 20px;
-            }
-            .version-title {
-                font-size: 1.4rem;
-            }
-        }
-    </style>
+/* ভার্সন টাইমলাইন */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--mint),var(--blue),transparent)}
+.ver{position:relative;padding:14px 16px;margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:rgba(10,25,47,.7)}
+.ver::before{content:"";position:absolute;left:-27px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.ver.now{border-color:var(--mint)}
+.ver.now::before{background:var(--mint);border-color:var(--mint)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.row b{font-family:'Poppins',sans-serif}
+.row span{display:block;color:var(--muted);font-size:.88rem}
+.old{color:var(--gold);border:1px solid var(--gold);border-radius:30px;padding:6px 18px;text-decoration:none;font-weight:600}
+.old:hover{background:rgba(244,180,0,.14)}
+details{margin-top:10px;font-size:.9rem;color:#FCA5A5}
+summary{cursor:pointer;font-weight:600}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:34px 0 30px}
+@media(max-width:600px){h1{font-size:1.75rem}.logo-glass-box{width:78px;height:78px;border-radius:20px}.panel{padding:18px}.dl b{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}#splash{display:none}}
+</style>
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="container">
+<div id="splash" aria-hidden="true">
+  <div class="orbit"><img src="logo.png" alt="" onerror="this.style.visibility='hidden'"></div>
+  <h1><span>Money</span> <span>Planner</span></h1>
+  <div class="load"><i></i></div>
+</div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="wrap">
+  <div class="logo-glass-box"><img src="logo.png" alt="Money Planner Logo" class="app-logo" onerror="this.style.display='none'"></div>
+  <h1><span>Money</span> <span>Planner</span></h1>
+  <p class="tagline">আপনার দৈনন্দিন আয়-ব্যয়, সঞ্চয় এবং বাজেট পরিকল্পনার স্মার্ট ও সহজ সমাধান।</p>
+</header>
+
+<main class="wrap">
+  <!-- AdSense কোড (উপরে) -->
+  <div class="ad-slot">Advertisement Space</div>
+
+  <section class="hero"><div>
+    <span class="live"><i></i>সর্বশেষ ও নিরাপদ ভার্সন</span>
+    <h2>Money Planner v1.2.0</h2>
+    <p class="updated">সর্বশেষ আপডেট: ১৬ ডিসেম্বর, ২০২৬</p>
+    <div class="specs">
+      <div><b>v1.2.0</b>ভার্সন</div>
+      <div><b>২৪.৫ MB</b>সাইজ</div>
+      <div><b>7.0+</b>Android</div>
+    </div>
+    <a class="dl" id="dl" href="downloads/MoneyPlanner-v1.2.0.apk" download>
+      <span class="dl-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="arrow"><path d="M12 3v12M7 10l5 5 5-5"/></g><path d="M5 21h14"/></svg></span>
+      <span><b id="dlText" aria-live="polite">APK ডাউনলোড করুন</b><small>সর্বশেষ ভার্সন, সরাসরি লিংক</small></span>
+    </a>
+    <p class="note">সর্বোত্তম পারফরম্যান্স ও নিরাপত্তার জন্য সবসময় লেটেস্ট ভার্সনটি ব্যবহার করুন। এতে পূর্বের সকল বাগ সমাধান করা হয়েছে এবং সব ফিচার সম্পূর্ণ সচল রয়েছে।</p>
+  </div></section>
+
+  <section class="panel">
+    <h3>🚀 নতুন ভার্সনে যা থাকছে</h3>
+    <ul class="features">
+      <li><b>⚡ উন্নত পারফরম্যান্স</b>অ্যাপের লোডিং স্পিড অনেক দ্রুত এবং মেমোরি অপ্টিমাইজ করা হয়েছে।</li>
+      <li><b>📄 বাংলা পিডিএফ রিপোর্ট</b>মাসিক ও বাৎসরিক হিসাব আরও নিখুঁত ফন্টে PDF আকারে এক্সপোর্ট করুন।</li>
+      <li><b>☁️ ক্লাউড সিঙ্ক ও ব্যাকআপ</b>Google এবং Facebook লগইনের মাধ্যমে ডেটা সংরক্ষণ ও রিস্টোর করুন।</li>
+      <li><b>🛠️ বাগ ফিক্সিং</b>চার্ট ডিসপ্লে ও নোটিফিকেশনের ত্রুটিগুলো সমাধান করা হয়েছে।</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h3>📱 অ্যাপ সম্পর্কে</h3>
+    <p><strong>Money Planner</strong> একটি আধুনিক পার্সোনাল ফাইন্যান্স ও বাজেট ম্যানেজমেন্ট অ্যাপ। প্রতিদিনের খরচ, আয়ের উৎস, সঞ্চয়ের লক্ষ্যমাত্রা এবং লেনদেনের হিসাব সহজেই ট্র্যাক করুন। গ্রাফ ও চার্টের সাহায্যে আর্থিক অবস্থা বিশ্লেষণ করে অপ্রয়োজনীয় খরচ কমান এবং সঞ্চয় বাড়ান।</p>
+  </section>
+
+  <section class="panel">
+    <h3>🗂️ ভার্সন হিস্ট্রি</h3>
+    <ul class="timeline">
+      <li class="ver now"><div class="row"><div><b>v1.2.0</b><span>১৬ ডিসেম্বর, ২০২৬ • ২৪.৫ MB</span></div><span class="live">বর্তমান ভার্সন</span></div></li>
+      <li class="ver">
+        <div class="row"><div><b>v1.1.0</b><span>১০ নভেম্বর, ২০২৬ • ২৩.৮ MB</span></div><a class="old" href="downloads/MoneyPlanner-v1.1.0.apk" download>ডাউনলোড</a></div>
+        <details><summary>⚠️ পুরনো ভার্সনের সতর্কতা</summary>এটি ১০০% কার্যকরী নয়। ল্যাগ, বাগ বা সার্ভার আপডেটের কারণে কিছু ফিচার সীমাবদ্ধ থাকতে পারে। লেটেস্ট ভার্সন ব্যবহারের পরামর্শ দেওয়া হচ্ছে।</details>
+      </li>
+      <li class="ver">
+        <div class="row"><div><b>v1.0.0 (প্রথম রিলিজ)</b><span>১৫ অক্টোবর, ২০২৬ • ২২.১ MB</span></div><a class="old" href="downloads/MoneyPlanner-v1.0.0.apk" download>ডাউনলোড</a></div>
+        <details><summary>⚠️ পুরনো ভার্সনের সতর্কতা</summary>এটি ১০০% কার্যকরী নয়। ল্যাগ, বাগ বা সার্ভার আপডেটের কারণে কিছু ফিচার সীমাবদ্ধ থাকতে পারে। লেটেস্ট ভার্সন ব্যবহারের পরামর্শ দেওয়া হচ্ছে।</details>
+      </li>
+    </ul>
+  </section>
+
+  <!-- AdSense কোড (নিচে) -->
+  <div class="ad-slot">Advertisement Space</div>
+</main>
+<footer>&copy; 2026 Money Planner. সর্বস্বত্ব সংরক্ষিত।</footer>
+
+<script>
+// ওপেনিং স্ক্রিনে ট্যাপ করলে স্কিপ হবে
+document.getElementById('splash').onclick = e => e.currentTarget.remove();
+
+// ডাউনলোড বাটনের ক্লিক অ্যানিমেশন
+const btn = document.getElementById('dl'), label = document.getElementById('dlText');
+let timer;
+btn.addEventListener('click', e => {
+  const r = btn.getBoundingClientRect(), s = document.createElement('span');
+  s.className = 'ripple';
+  s.style.left = (e.detail ? e.clientX - r.left : r.width / 2) + 'px';
+  s.style.top = (e.detail ? e.clientY - r.top : r.height / 2) + 'px';
+  btn.appendChild(s);
+  setTimeout(() => s.remove(), 700);
+  btn.classList.remove('go'); void btn.offsetWidth; btn.classList.add('go');
+  label.textContent = 'ডাউনলোড শুরু হচ্ছে…';
+  clearTimeout(timer);
+  timer = setTimeout(() => { btn.classList.remove('go'); label.textContent = 'APK ডাউনলোড করুন'; }, 3000);
+});
+
+// ব্যাকগ্রাউন্ড: ডিজিটাল নেটওয়ার্ক অ্যানিমেশন
+const c = document.getElementById('bg'), x = c.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dots = [];
+function size() {
+  c.width = innerWidth; c.height = innerHeight;
+  dots = Array.from({length: Math.min(70, innerWidth / 12 | 0)}, () => ({
+    x: Math.random() * c.width, y: Math.random() * c.height,
+    vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
+  }));
+}
+function draw() {
+  x.clearRect(0, 0, c.width, c.height);
+  dots.forEach((a, i) => {
+    a.x = (a.x + a.vx + c.width) % c.width;
+    a.y = (a.y + a.vy + c.height) % c.height;
+    x.fillStyle = i % 8 ? '#3B82F6' : '#F4B400';
+    x.beginPath(); x.arc(a.x, a.y, 1.8, 0, 7); x.fill();
+    for (let j = i + 1; j < dots.length; j++) {
+      const b = dots[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 120) {
+        x.strokeStyle = `rgba(46,196,182,${(1 - d / 120) * .25})`;
+        x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+      }
+    }
+  });
+  if (!still) requestAnimationFrame(draw);
+}
+addEventListener('resize', () => { size(); if (still) draw(); });
+size(); draw();
+</script>
+</body>
+</html>
+      <div class="container">
             <div class="logo-wrapper">
                 <!-- লোগো ফাইলটি index.html এর একই ফোল্ডারে logo.png নামে রাখুন -->
                 <div class="logo-glass-box">
