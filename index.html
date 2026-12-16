@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Planner - Official App Updates & Download</title>
+    <!-- Google Fonts: Hind Siliguri for clean Bangla & Poppins for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy-dark: #0A192F;
+            --navy-card: #112240;
+            --navy-light: #1D3557;
+            --gold-primary: #F4B400;
+            --gold-hover: #FFD147;
+            --mint-green: #2EC4B6;
+            --mint-bg: rgba(46, 196, 182, 0.12);
+            --text-light: #F8FAFC;
+            --text-muted: #94A3B8;
+            --warning-bg: rgba(239, 68, 68, 0.12);
+            --warning-border: #EF4444;
+            --warning-text: #FCA5A5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            background-color: var(--navy-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(180deg, #071222 0%, var(--navy-dark) 100%);
+            padding: 35px 0 25px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .app-logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--gold-primary);
+            background-color: var(--navy-card);
+        }
+
+        .brand-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--gold-primary), var(--mint-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* Ad Slot Styling */
+        .ad-slot {
+            margin: 25px 0;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Latest Version Card */
+        .latest-card {
+            background-color: var(--navy-card);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 25px;
+            border: 1px solid rgba(46, 196, 182, 0.35);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            position: relative;
+        }
+
+        .badge-latest {
+            display: inline-block;
+            background-color: var(--mint-bg);
+            color: var(--mint-green);
+            border: 1px solid var(--mint-green);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 15px;
+        }
+
+        .version-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .version-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .version-meta {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .recommendation-note {
+            background-color: rgba(46, 196, 182, 0.08);
+            border-left: 4px solid var(--mint-green);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            color: #E2E8F0;
+            margin-bottom: 24px;
+        }
+
+        .btn-download-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold-primary), #E09F00);
+            color: #0A192F;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 16px 28px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(244, 180, 0, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-download-primary:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, var(--gold-hover), var(--gold-primary));
+            box-shadow: 0 10px 25px rgba(244, 180, 0, 0.45);
+        }
+
+        /* Changelog Section */
+        .section-box {
+            background-color: var(--navy-card);
+            border-radius: 18px;
+            padding: 26px;
+            margin-top: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .changelog-list {
+            list-style: none;
+        }
+
+        .changelog-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            color: #E2E8F0;
+            font-size: 1rem;
+        }
+
+        .changelog-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--mint-green);
+            font-weight: bold;
+        }
+
+        /* App Description */
+        .app-desc {
+            color: #CBD5E1;
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        /* Old Versions Section */
+        .old-version-item {
+            background-color: rgba(10, 25, 47, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .old-version-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .old-version-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .old-ver-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #E2E8F0;
+        }
+
+        .old-ver-date {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .btn-download-old {
+            display: inline-block;
+            padding: 8px 18px;
+            background-color: transparent;
+            color: var(--gold-primary);
+            border: 1px solid var(--gold-primary);
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-download-old:hover {
+            background-color: rgba(244, 180, 0, 0.12);
+        }
+
+        /* Warning Box under Old Versions */
+        .old-warning-box {
+            background-color: var(--warning-bg);
+            border-left: 3px solid var(--warning-border);
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--warning-text);
+            line-height: 1.55;
+        }
+
+        .old-warning-box strong {
+            color: #F87171;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .brand-title {
+                font-size: 1.65rem;
+            }
+            .latest-card, .section-box {
+                padding: 20px;
+            }
+            .version-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo-wrapper">
+                <!-- আপনার লোগো ফাইলের নাম logo.png হিসেবে রাখলে এখানে অটোমেটিক দেখাবে -->
+                <img src="logo.png" alt="Money Planner Logo" class="app-logo" onerror="this.style.display='none'">
+                <h1 class="brand-title">Money Planner</h1>
+            </div>
+            <p class="tagline">আপনার দৈনন্দিন আয়-ব্যয়, সঞ্চয় এবং বাজেট পরিকল্পনার স্মার্ট ও সহজ সমাধান।</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Top AdSense Banner Slot -->
+        <div class="ad-slot">
+            <!-- এখানে Google AdSense এর Responsive Ad কোড বসাবেন -->
+            <span>Advertisement Space (728x90 / Responsive)</span>
+        </div>
+
+        <!-- Latest Version Card -->
+        <section class="latest-card">
+            <span class="badge-latest">● সর্বশেষ ও নিরাপদ ভার্সন (Recommended)</span>
+            
+            <div class="version-header">
+                <div>
+                    <h2 class="version-title">Money Planner v1.2.0</h2>
+                    <span class="version-meta">প্রকাশের তারিখ: ১৬ ডিসেম্বর, ২০২৬ • সাইজ: ২৪.৫ MB • Android 7.0+</span>
+                </div>
+            </div>
+
+            <div class="recommendation-note">
+                <strong>কেন লেটেস্ট ভার্সন ব্যবহার করবেন?</strong> সর্বোত্তম পারফরম্যান্স ও নিরাপত্তার জন্য সবসময় লেটেস্ট ভার্সনটি ব্যবহার করুন। এতে পূর্বের সকল বাগ (Bug) সমাধান করা হয়েছে এবং কোনো ধরনের ল্যাগ বা সীমাবদ্ধতা ছাড়াই সব ফিচার সম্পূর্ণ সচল রয়েছে।
+            </div>
+
+            <!-- এখানে আপনার নতুন APK ফাইলের ডাউনলোড লিংক বসাবেন -->
+            <a href="downloads/MoneyPlanner-v1.2.0.apk" class="btn-download-primary" download>
+                <span>⬇ সরাসরি ডাউনলোড করুন (Latest APK)</span>
+            </a>
+        </section>
+
+        <!-- Changelog Section -->
+        <section class="section-box">
+            <h3 class="section-title">🚀 নতুন ভার্সনে কী কী থাকছে (Changelog)</h3>
+            <ul class="changelog-list">
+                <li><strong>উন্নত পারফরম্যান্স:</strong> অ্যাপের লোডিং স্পিড আগের চেয়ে অনেক দ্রুত করা হয়েছে এবং মেমোরি অপ্টিমাইজ করা হয়েছে।</li>
+                <li><strong>বাংলা পিডিএফ রিপোর্ট (Bangla PDF):</strong> মাসিক ও বাৎসরিক আয়-ব্যয়ের হিসাব এখন আরও নিখুঁত ফন্টে PDF আকারে এক্সপোর্ট করা যাবে।</li>
+                <li><strong>ক্লাউড সিঙ্ক ও ব্যাকআপ:</strong> Google এবং Facebook লগইনের মাধ্যমে ডেটা নিরাপদে সংরক্ষণ ও রিস্টোর করার সুবিধা।</li>
+                <li><strong>বাগ ফিক্সিং:</strong> পূর্ববর্তী ভার্সনের চার্ট ডিসপ্লে ও নোটিফিকেশন সংক্রান্ত ছোটখাটো ত্রুটিগুলো সম্পূর্ণ সমাধান করা হয়েছে।</li>
+            </ul>
+        </section>
+
+        <!-- About the App -->
+        <section class="section-box">
+            <h3 class="section-title">📱 অ্যাপ সম্পর্কে (About Money Planner)</h3>
+            <p class="app-desc">
+                <strong>Money Planner</strong> একটি আধুনিক পার্সোনাল ফাইন্যান্স ও বাজেট ম্যানেজমেন্ট অ্যাপ। এর মাধ্যমে আপনি প্রতিদিনের খরচ, আয়ের উৎস, সঞ্চয়ের লক্ষ্যমাত্রা এবং লেনদেনের বিস্তারিত হিসাব খুব সহজেই ট্র্যাক করতে পারবেন। আকর্ষণীয় গ্রাফ ও চার্টের সাহায্যে আপনার আর্থিক অবস্থা বিশ্লেষণ করুন এবং অপ্রয়োজনীয় খরচ কমিয়ে সঞ্চয় বৃদ্ধি করুন।
+            </p>
+        </section>
+
+        <!-- Old Versions Section -->
+        <section class="section-box">
+            <h3 class="section-title">🗂️ পুরনো ভার্সনসমূহ (Old Versions)</h3>
+
+            <!-- Old Version 1 -->
+            <div class="old-version-item">
+                <div class="old-version-top">
+                    <div>
+                        <span class="old-ver-name">Money Planner v1.1.0</span>
+                        <span class="old-ver-date">প্রকাশিত: ১০ নভেম্বর, ২০২৬ • সাইজ: ২৩.৮ MB</span>
+                    </div>
+                    <a href="downloads/MoneyPlanner-v1.1.0.apk" class="btn-download-old" download>ডাউনলোড v1.1.0</a>
+                </div>
+                <div class="old-warning-box">
+                    <strong>⚠️ সতর্কতা:</strong> এই পুরনো ভার্সনটি ১০০% কার্যকরী নয়। এটি ব্যবহার করলে অ্যাপে ল্যাগ (Lag) হতে পারে, বিভিন্ন বাগ (Bug) দেখা দিতে পারে এবং সার্ভার আপডেটের কারণে কিছু ফিচার সীমাবদ্ধ (Restricted) থাকতে পারে। ঝামেলা এড়াতে উপরের লেটেস্ট ভার্সনটি ব্যবহার করার পরামর্শ দেওয়া হচ্ছে।
+                </div>
+            </div>
+
+            <!-- Old Version 2 -->
+            <div class="old-version-item">
+                <div class="old-version-top">
+                    <div>
+                        <span class="old-ver-name">Money Planner v1.0.0 (Initial Release)</span>
+                        <span class="old-ver-date">প্রকাশিত: ১৫ অক্টোবর, ২০২৬ • সাইজ: ২২.১ MB</span>
+                    </div>
+                    <a href="downloads/MoneyPlanner-v1.0.0.apk" class="btn-download-old" download>ডাউনলোড v1.0.0</a>
+                </div>
+                <div class="old-warning-box">
+                    <strong>⚠️ সতর্কতা:</strong> এই পুরনো ভার্সনটি ১০০% কার্যকরী নয়। এটি ব্যবহার করলে অ্যাপে ল্যাগ (Lag) হতে পারে, বিভিন্ন বাগ (Bug) দেখা দিতে পারে এবং সার্ভার আপডেটের কারণে কিছু ফিচার সীমাবদ্ধ (Restricted) থাকতে পারে। ঝামেলা এড়াতে উপরের লেটেস্ট ভার্সনটি ব্যবহার করার পরামর্শ দেওয়া হচ্ছে।
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Bottom AdSense Banner Slot -->
+        <div class="ad-slot">
+            <!-- এখানে দ্বিতীয় Google AdSense কোড বসাবেন -->
+            <span>Advertisement Space (Responsive Banner)</span>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Money Planner. সর্বস্বত্ব সংরক্ষিত।</p>
+        </div>
+    </footer>
+
+</body>
+</html>
