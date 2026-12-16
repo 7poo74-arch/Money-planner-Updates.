@@ -27,9 +27,9 @@ body{font-family:'Hind Siliguri','Poppins',sans-serif;background:var(--bg);color
 @keyframes fill{from{width:0}to{width:100%}}
 
 /* হেডার (লোগো ও নাম আগের মতো) */
-header{padding:calc(96px + env(safe-area-inset-top,0px)) 0 10px;text-align:center}
-.logo-glass-box{width:88px;height:88px;margin:0 auto 14px;border-radius:24px;background:rgba(255,255,255,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 28px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.25);padding:8px}
-.app-logo{width:100%;height:100%;border-radius:17px;object-fit:cover;background:#112240}
+header.wrap{padding-top:calc(150px + env(safe-area-inset-top,0px));padding-bottom:10px;text-align:center}
+.logo-glass-box{width:88px;height:88px;margin:0 auto 14px;border-radius:24px;background:#0f213d;border:1px solid rgba(148,180,255,.22);box-shadow:0 12px 28px rgba(15,33,61,.85),inset 0 1px 1px rgba(255,255,255,.12);padding:8px}
+.app-logo{width:100%;height:100%;border-radius:17px;object-fit:cover;background:#0f213d}
 h1{font-family:'Poppins',sans-serif;font-size:2.1rem;letter-spacing:-.5px;line-height:1.15;margin-bottom:10px}
 h1 span+span{color:var(--blue)}
 .tagline{color:var(--muted);max-width:550px;margin:auto}
@@ -120,8 +120,8 @@ body,.panel,.hero>div,nav,.ver,.b3,.drop{transition:background-color .35s,color 
 [data-theme=green] .b3:not(.on):active{box-shadow:0 0 0 #0E4A41}
 [data-theme=green] .b3.on{box-shadow:0 4px 0 #A8710A,0 7px 14px rgba(244,180,0,.3)}
 [data-theme=green] .b3.on:active{box-shadow:0 0 0 #A8710A}
-[data-theme=green] .logo-glass-box{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);box-shadow:0 10px 26px rgba(46,196,182,.25),inset 0 1px 1px rgba(255,255,255,.45)}
-[data-theme=green] .app-logo{background:#fff}
+[data-theme=green] .logo-glass-box{background:#0F3F38;border-color:rgba(110,231,183,.28);box-shadow:0 12px 28px rgba(15,63,56,.9),inset 0 1px 1px rgba(255,255,255,.12)}
+[data-theme=green] .app-logo{background:#0F3F38}
 [data-theme=green] .switch input{background:#0E4A41;box-shadow:inset 0 2px 5px rgba(0,0,0,.0),inset 0 0 0 1px rgba(110,231,183,.3)}
 [data-theme=green] .switch input::after{box-shadow:0 2px 5px rgba(8,60,50,.45)}
 [data-theme=green] .switch input:checked{background:#1FA58F}
@@ -141,7 +141,7 @@ header h1 span+span{animation-delay:1.15s,2.2s}
 #chatBody iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .blocked{position:relative;z-index:1;background:#fff;color:#0F213D;text-align:center;padding:20px;align-self:stretch;justify-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
 .alt{display:block;text-align:center;font-size:.82rem;color:var(--muted)}
-@media(max-width:600px){header{padding-top:calc(88px + env(safe-area-inset-top,0px))}h1{font-size:1.75rem}.logo-glass-box{width:78px;height:78px;border-radius:20px}.panel{padding:18px}.dl b{font-size:1.05rem}}
+@media(max-width:600px){header.wrap{padding-top:calc(150px + env(safe-area-inset-top,0px))}h1{font-size:1.75rem}.logo-glass-box{width:78px;height:78px;border-radius:20px}.panel{padding:18px}.dl b{font-size:1.05rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}#splash{display:none}}
 </style>
 </head>
@@ -274,6 +274,7 @@ addEventListener('hashchange', () => { show(+location.hash.slice(2)); document.q
 document.querySelectorAll('[data-go]').forEach(e => e.onclick = () => go(+e.dataset.go));
 $('prev').onclick = () => go(page - 1); $('next').onclick = () => go(page + 1);
 try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('pageshow',()=>{if(!location.hash||location.hash==='#p1')scrollTo(0,0)});
 addEventListener('load',()=>{if(!location.hash||location.hash==='#p1')scrollTo(0,0)});
 const wantsSupport = new URLSearchParams(location.search).has('support');
 show(wantsSupport ? 5 : +location.hash.slice(2));
