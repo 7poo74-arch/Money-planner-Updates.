@@ -253,315 +253,68 @@ addEventListener('resize', () => { size(); if (still) draw(); });
 size(); draw();
 </script>
 <button class="b3 on" id="fab">💬 লাইভ হেল্প</button>
-< .logo-glass-box{background:rgba(255,255,255,.75);border-color:#fff;box-shadow:0 12px 28px rgba(15,33,61,.18)}
-[data-theme=light] .switch input{background:#cddcf0;box-shadow:inset 0 3px 6px rgba(15,33,61,.25)}
-/* লোগো অ্যানিমেশন (রং অপরিবর্তিত) */
-header .logo-glass-box{animation:float 4s ease-in-out infinite}
-header h1 span{display:inline-block;animation:word .7s 1s cubic-bezier(.2,1.7,.4,1) backwards,float 4s 1.8s ease-in-out infinite}
-header h1 span+span{animation-delay:1.15s,2.2s}
-@keyframes float{50%{transform:translateY(-7px) rotate(1.5deg)}}
-@keyframes word{from{opacity:0;transform:translateY(30px) scale(.6)}}
-/* লাইভ হেল্প */
-#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;border-radius:30px;padding:12px 18px}
-#chat{position:fixed;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:40;width:min(350px,calc(100% - 24px));background:#0f213d;color:var(--text);border:1px solid var(--mint);border-radius:20px;padding:14px;box-shadow:0 20px 50px #000a;animation:in .35s}
-#chat[hidden]{display:none}
-[data-theme=light] #chat{background:#fff;box-shadow:0 20px 50px rgba(15,33,61,.25)}
-#chatBody{position:relative;height:min(440px,58vh);height:min(440px,58dvh);margin:10px 0 8px;border-radius:14px;overflow:hidden;background:#fff;display:grid;place-items:center}
-#chatBody::before{content:"চ্যাট লোড হচ্ছে…";color:#4B5D78}
-#chatBody iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.blocked{position:relative;z-index:1;background:#fff;color:#0F213D;text-align:center;padding:20px;align-self:stretch;justify-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
-.alt{display:block;text-align:center;font-size:.82rem;color:var(--muted)}
-@media(max-width:600px){h1{font-size:1.75rem}.logo-glass-box{width:78px;height:78px;border-radius:20px}.panel{padding:18px}.dl b{font-size:1.05rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}#splash{display:none}}
-</style>
-</head>
-<body>
-
-<div id="splash" aria-hidden="true">
-  <div class="orbit"><img src="logo.png" alt="" onerror="this.style.visibility='hidden'"></div>
-  <h1><span>Money</span> <span>Planner</span></h1>
-  <div class="load"><i></i></div>
+<div id="chat" hidden role="dialog" aria-label="লাইভ হেল্প">
+  <div class="row"><b>লাইভ হেল্প</b><button class="b3" id="close" aria-label="বন্ধ">✕</button></div>
+  <div id="chatBody"></div>
+  <a class="alt" href="https://tawk.to/chat/6b22aad1976c0144030616ab/default" target="_blank" rel="noopener">চ্যাট না দেখালে এখানে চাপুন</a>
 </div>
-<canvas id="bg" aria-hidden="true"></canvas>
-
-<header class="wrap">
-  <div class="logo-glass-box"><img src="logo.png" alt="Money Planner Logo" class="app-logo" onerror="this.style.display='none'"></div>
-  <h1><span>Money</span> <span>Planner</span></h1>
-  <p class="tagline">আপনার দৈনন্দিন আয়-ব্যয়, সঞ্চয় এবং বাজেট পরিকল্পনার স্মার্ট ও সহজ সমাধান।</p>
-</header>
-
-<nav><div class="menu"><button class="b3" data-go="1">হোম</button><button class="b3" data-go="2">সার্ভিস</button><button class="b3" data-go="3">আপডেট</button><button class="b3" data-go="4">গাইড</button><button class="b3" data-go="5">যোগাযোগ</button><details class="more"><summary class="b3" aria-label="সব অপশন">☰</summary><div class="drop"><a href="#p1">লেটেস্ট ডাউনলোড</a><a href="#p2">সার্ভিস ও ফিচার</a><a href="#p3">নতুন কী ও পুরনো ভার্সন</a><a href="#p4">ইনস্টল গাইড ও FAQ</a><a href="#p5">সাপোর্ট, প্রাইভেসি, শর্তাবলি</a></div></details></div></nav>
-<main class="wrap"><div class="page" data-p="1"><section class="hero"><div>
-    <span class="live"><i></i>সর্বশেষ ও নিরাপদ ভার্সন</span>
-    <h2>Money Planner v1.2.0</h2>
-    <p class="updated">সর্বশেষ আপডেট: ১৬ ডিসেম্বর, ২০২৬</p>
-    <div class="specs">
-      <div><b>v1.2.0</b>ভার্সন</div>
-      <div><b>২৪.৫ MB</b>সাইজ</div>
-      <div><b>7.0+</b>Android</div>
-    </div>
-    <a class="dl" id="dl" href="downloads/MoneyPlanner-v1.2.0.apk" download>
-      <span class="dl-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="arrow"><path d="M12 3v12M7 10l5 5 5-5"/></g><path d="M5 21h14"/></svg></span>
-      <span><b id="dlText" aria-live="polite">APK ডাউনলোড করুন</b><small>সর্বশেষ ভার্সন, সরাসরি লিংক</small></span>
-    </a>
-    <p class="note">সর্বোত্তম পারফরম্যান্স ও নিরাপত্তার জন্য সবসময় লেটেস্ট ভার্সনটি ব্যবহার করুন। এতে পূর্বের সকল বাগ সমাধান করা হয়েছে এবং সব ফিচার সম্পূর্ণ সচল রয়েছে।</p>
-  </div></section></div><div class="page" data-p="2"><section class="panel">
-    <h3>📱 অ্যাপ সম্পর্কে</h3>
-    <p><strong>Money Planner</strong> একটি আধুনিক পার্সোনাল ফাইন্যান্স ও বাজেট ম্যানেজমেন্ট অ্যাপ। প্রতিদিনের খরচ, আয়ের উৎস, সঞ্চয়ের লক্ষ্যমাত্রা এবং লেনদেনের হিসাব সহজেই ট্র্যাক করুন। গ্রাফ ও চার্টের সাহায্যে আর্থিক অবস্থা বিশ্লেষণ করে অপ্রয়োজনীয় খরচ কমান এবং সঞ্চয় বাড়ান।</p>
-  </section><section class="panel">
-    <h3>🚀 নতুন ভার্সনে যা থাকছে</h3>
-    <ul class="features">
-      <li><b>⚡ উন্নত পারফরম্যান্স</b>অ্যাপের লোডিং স্পিড অনেক দ্রুত এবং মেমোরি অপ্টিমাইজ করা হয়েছে।</li>
-      <li><b>📄 বাংলা পিডিএফ রিপোর্ট</b>মাসিক ও বাৎসরিক হিসাব আরও নিখুঁত ফন্টে PDF আকারে এক্সপোর্ট করুন।</li>
-      <li><b>☁️ ক্লাউড সিঙ্ক ও ব্যাকআপ</b>Google এবং Facebook লগইনের মাধ্যমে ডেটা সংরক্ষণ ও রিস্টোর করুন।</li>
-      <li><b>🛠️ বাগ ফিক্সিং</b>চার্ট ডিসপ্লে ও নোটিফিকেশনের ত্রুটিগুলো সমাধান করা হয়েছে।</li>
-    </ul>
-  </section></div><div class="page" data-p="3"><section class="panel">
-    <h3>🗂️ ভার্সন হিস্ট্রি</h3>
-    <ul class="timeline">
-      <li class="ver now"><div class="row"><div><b>v1.2.0</b><span>১৬ ডিসেম্বর, ২০২৬ • ২৪.৫ MB</span></div><span class="live">বর্তমান ভার্সন</span></div></li>
-      <li class="ver">
-        <div class="row"><div><b>v1.1.0</b><span>১০ নভেম্বর, ২০২৬ • ২৩.৮ MB</span></div><a class="old" href="downloads/MoneyPlanner-v1.1.0.apk" download>ডাউনলোড</a></div>
-        <details><summary>⚠️ পুরনো ভার্সনের সতর্কতা</summary>এটি ১০০% কার্যকরী নয়। ল্যাগ, বাগ বা সার্ভার আপডেটের কারণে কিছু ফিচার সীমাবদ্ধ থাকতে পারে। লেটেস্ট ভার্সন ব্যবহারের পরামর্শ দেওয়া হচ্ছে।</details>
-      </li>
-      <li class="ver">
-        <div class="row"><div><b>v1.0.0 (প্রথম রিলিজ)</b><span>১৫ অক্টোবর, ২০২৬ • ২২.১ MB</span></div><a class="old" href="downloads/MoneyPlanner-v1.0.0.apk" download>ডাউনলোড</a></div>
-        <details><summary>⚠️ পুরনো ভার্সনের সতর্কতা</summary>এটি ১০০% কার্যকরী নয়। ল্যাগ, বাগ বা সার্ভার আপডেটের কারণে কিছু ফিচার সীমাবদ্ধ থাকতে পারে। লেটেস্ট ভার্সন ব্যবহারের পরামর্শ দেওয়া হচ্ছে।</details>
-      </li>
-    </ul>
-  </section></div><div class="page" data-p="4"><section class="panel"><h3>📥 ইনস্টল গাইড</h3><ol style="padding-left:20px"><li>“APK ডাউনলোড করুন” বাটনে চাপুন।</li><li>ডাউনলোড হওয়া ফাইলটি খুলুন।</li><li>ফোন অনুমতি চাইলে এই ব্রাউজারের জন্য “Install unknown apps” চালু করুন।</li><li>Install চাপুন, শেষে অনুমতিটি আবার বন্ধ করে দিন।</li></ol></section><section class="panel"><h3>❓ সাধারণ প্রশ্ন</h3><details><summary>কোন ফোনে চলবে?</summary>Android 7.0 বা তার পরের ভার্সনে।</details><details><summary>ইনস্টল হচ্ছে না?</summary>ফোনে জায়গা আছে কিনা দেখুন, ফাইলটি আবার ডাউনলোড করুন, অথবা লাইভ চ্যাটে জানান।</details><details><summary>আপডেট করলে ডেটা থাকবে?</summary>আপডেটের আগে ব্যাকআপ নিয়ে রাখুন।</details></section></div><div class="page" data-p="5"><section class="panel"><h3>💬 লাইভ সাপোর্ট</h3><p>কোনো প্রশ্ন, সমস্যা, বাগ বা মতামত থাকলে সরাসরি আমাদের সাথে চ্যাট করুন।</p><p style="margin-top:16px"><button class="b3 on openchat">লাইভ চ্যাট শুরু করুন</button></p></section><section class="panel"><h3>🔒 প্রাইভেসি ও শর্তাবলি</h3><p id="privacy">আপনার আসল প্রাইভেসি পলিসি ও শর্তাবলি এখানে লিখুন (চ্যাটে কী তথ্য নেওয়া হয় তাসহ)।</p></section></div><div class="pager"><button class="b3" id="prev">‹ আগের</button><button class="b3 num" data-go="1">১</button><button class="b3 num" data-go="2">২</button><button class="b3 num" data-go="3">৩</button><button class="b3 num" data-go="4">৪</button><button class="b3 num" data-go="5">৫</button><button class="b3" id="next">পরের ›</button></div><label class="switch"><input type="checkbox" id="theme" role="switch"><span id="themeText">🌙 ডার্ক মোড</span></label><div class="ad-slot">Advertisement Space</div></main>
-<footer>&copy; 2026 Money Planner. সর্বস্বত্ব সংরক্ষিত।</footer>
-
 <script>
-// ওপেনিং স্ক্রিনে ট্যাপ করলে স্কিপ হবে
-document.getElementById('splash').onclick = e => e.currentTarget.remove();
+const $ = id => document.getElementById(id);
+let page = 1;
+function show(n) {
+  page = Math.min(5, Math.max(1, n || 1));
+  document.querySelectorAll('.page').forEach(e => e.classList.toggle('on', +e.dataset.p === page));
+  document.querySelectorAll('[data-go]').forEach(e => e.classList.toggle('on', +e.dataset.go === page));
+  $('prev').disabled = page === 1; $('next').disabled = page === 5;
+  document.querySelector('.more').open = false;
+}
+const go = n => { location.hash = 'p' + n; };
+addEventListener('hashchange', () => { show(+location.hash.slice(2)); document.querySelector('nav').scrollIntoView({behavior:'smooth'}); });
+document.querySelectorAll('[data-go]').forEach(e => e.onclick = () => go(+e.dataset.go));
+$('prev').onclick = () => go(page - 1); $('next').onclick = () => go(page + 1);
+const wantsSupport = new URLSearchParams(location.search).has('support');
+show(wantsSupport ? 5 : +location.hash.slice(2));
 
-// ডাউনলোড বাটনের ক্লিক অ্যানিমেশন
-const btn = document.getElementById('dl'), label = document.getElementById('dlText');
-let timer;
-btn.addEventListener('click', e => {
-  const r = btn.getBoundingClientRect(), s = document.createElement('span');
-  s.className = 'ripple';
-  s.style.left = (e.detail ? e.clientX - r.left : r.width / 2) + 'px';
-  s.style.top = (e.detail ? e.clientY - r.top : r.height / 2) + 'px';
-  btn.appendChild(s);
-  setTimeout(() => s.remove(), 700);
-  btn.classList.remove('go'); void btn.offsetWidth; btn.classList.add('go');
-  label.textContent = 'ডাউনলোড শুরু হচ্ছে…';
-  clearTimeout(timer);
-  timer = setTimeout(() => { btn.classList.remove('go'); label.textContent = 'APK ডাউনলোড করুন'; }, 3000);
+// ডার্ক / লাইট মোড
+function setTheme(light) {
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  $('theme').checked = light;
+  $('themeText').textContent = light ? '☀️ লাইট মোড' : '🌙 ডার্ক মোড';
+  try { localStorage.setItem('mp_theme', light ? 'light' : 'dark'); } catch {}
+}
+setTheme(document.documentElement.dataset.theme === 'light');
+$('theme').onchange = e => setTheme(e.target.checked);
+
+document.querySelectorAll('.panel').forEach(p => {
+  p.onpointermove = e => { if (e.pointerType !== 'mouse') return;
+    const r = p.getBoundingClientRect();
+    p.style.transform = `perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*5}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*5}deg)`; };
+  p.onpointerleave = () => p.style.transform = '';
 });
 
-// ব্যাকগ্রাউন্ড: ডিজিটাল নেটওয়ার্ক অ্যানিমেশন
-const c = document.getElementById('bg'), x = c.getContext('2d');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let dots = [];
-function size() {
-  c.width = innerWidth; c.height = innerHeight;
-  dots = Array.from({length: Math.min(70, innerWidth / 12 | 0)}, () => ({
-    x: Math.random() * c.width, y: Math.random() * c.height,
-    vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
-  }));
+const CHAT_LINK = 'https://tawk.to/chat/6b22aad1976c0144030616ab/default';
+// লাইভ চ্যাট (Tawk.to), আমাদের নিজস্ব বক্সের ভেতরে
+function openChat() {
+  if (!$('chatBody').firstElementChild) {
+    const f = document.createElement('iframe');
+    f.src = CHAT_LINK; f.title = 'লাইভ চ্যাট'; f.allow = 'clipboard-write';
+    $('chatBody').appendChild(f);
+  }
+  $('chat').hidden = false;
 }
-function draw() {
-  x.clearRect(0, 0, c.width, c.height);
-  dots.forEach((a, i) => {
-    a.x = (a.x + a.vx + c.width) % c.width;
-    a.y = (a.y + a.vy + c.height) % c.height;
-    x.fillStyle = i % 8 ? '#3B82F6' : '#F4B400';
-    x.beginPath(); x.arc(a.x, a.y, 1.8, 0, 7); x.fill();
-    for (let j = i + 1; j < dots.length; j++) {
-      const b = dots[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < 120) {
-        x.strokeStyle = `rgba(46,196,182,${(1 - d / 120) * .25})`;
-        x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
-      }
-    }
-  });
-  if (!still) requestAnimationFrame(draw);
-}
-addEventListener('resize', () => { size(); if (still) draw(); });
-size(); draw();
-</script>
-<button class="b3 on" id="fab">💬 লাইভ হেল্প</button>
-<d>ডাউনলোড</a></div>
-        <details><summary>⚠️ পুরনো ভার্সনের সতর্কতা</summary>এটি ১০০% কার্যকরী নয়। ল্যাগ, বাগ বা সার্ভার আপডেটের কারণে কিছু ফিচার সীমাবদ্ধ থাকতে পারে। লেটেস্ট ভার্সন ব্যবহারের পরামর্শ দেওয়া হচ্ছে।</details>
-      </li>
-      <li class="ver">
-        <div class="row"><div><b>v1.0.0 (প্রথম রিলিজ)</b><span>১৫ অক্টোবর, ২০২৬ • ২২.১ MB</span></div><a class="old" href="downloads/MoneyPlanner-v1.0.0.apk" download>ডাউনলোড</a></div>
-        <details><summary>⚠️ পুরনো ভার্সনের সতর্কতা</summary>এটি ১০০% কার্যকরী নয়। ল্যাগ, বাগ বা সার্ভার আপডেটের কারণে কিছু ফিচার সীমাবদ্ধ থাকতে পারে। লেটেস্ট ভার্সন ব্যবহারের পরামর্শ দেওয়া হচ্ছে।</details>
-      </li>
-    </ul>
-  </section>
-
-  <!-- AdSense কোড (নিচে) -->
-  <div class="ad-slot">Advertisement Space</div>
-</main>
-<footer>&copy; 2026 Money Planner. সর্বস্বত্ব সংরক্ষিত।</footer>
-
-<script>
-// ওপেনিং স্ক্রিনে ট্যাপ করলে স্কিপ হবে
-document.getElementById('splash').onclick = e => e.currentTarget.remove();
-
-// ডাউনলোড বাটনের ক্লিক অ্যানিমেশন
-const btn = document.getElementById('dl'), label = document.getElementById('dlText');
-let timer;
-btn.addEventListener('click', e => {
-  const r = btn.getBoundingClientRect(), s = document.createElement('span');
-  s.className = 'ripple';
-  s.style.left = (e.detail ? e.clientX - r.left : r.width / 2) + 'px';
-  s.style.top = (e.detail ? e.clientY - r.top : r.height / 2) + 'px';
-  btn.appendChild(s);
-  setTimeout(() => s.remove(), 700);
-  btn.classList.remove('go'); void btn.offsetWidth; btn.classList.add('go');
-  label.textContent = 'ডাউনলোড শুরু হচ্ছে…';
-  clearTimeout(timer);
-  timer = setTimeout(() => { btn.classList.remove('go'); label.textContent = 'APK ডাউনলোড করুন'; }, 3000);
+// ব্রাউজার বা প্রিভিউ যদি ফ্রেম ব্লক করে, error-এর বদলে বাটন দেখাবে
+document.addEventListener('securitypolicyviolation', e => {
+  if (!/^(frame|child)-src/.test(e.effectiveDirective) || !String(e.blockedURI).includes('tawk.to')) return;
+  const d = document.createElement('div'); d.className = 'blocked';
+  d.innerHTML = '<p>এখানে চ্যাট লোড হতে পারছে না। নিচের বাটনে চাপলে চ্যাট খুলবে।</p><a class="b3 on" target="_blank" rel="noopener">চ্যাট খুলুন</a>';
+  d.querySelector('a').href = CHAT_LINK;
+  $('chatBody').replaceChildren(d);
 });
-
-// ব্যাকগ্রাউন্ড: ডিজিটাল নেটওয়ার্ক অ্যানিমেশন
-const c = document.getElementById('bg'), x = c.getContext('2d');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let dots = [];
-function size() {
-  c.width = innerWidth; c.height = innerHeight;
-  dots = Array.from({length: Math.min(70, innerWidth / 12 | 0)}, () => ({
-    x: Math.random() * c.width, y: Math.random() * c.height,
-    vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
-  }));
-}
-function draw() {
-  x.clearRect(0, 0, c.width, c.height);
-  dots.forEach((a, i) => {
-    a.x = (a.x + a.vx + c.width) % c.width;
-    a.y = (a.y + a.vy + c.height) % c.height;
-    x.fillStyle = i % 8 ? '#3B82F6' : '#F4B400';
-    x.beginPath(); x.arc(a.x, a.y, 1.8, 0, 7); x.fill();
-    for (let j = i + 1; j < dots.length; j++) {
-      const b = dots[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < 120) {
-        x.strokeStyle = `rgba(46,196,182,${(1 - d / 120) * .25})`;
-        x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
-      }
-    }
-  });
-  if (!still) requestAnimationFrame(draw);
-}
-addEventListener('resize', () => { size(); if (still) draw(); });
-size(); draw();
+const closeChat = () => { $('chat').hidden = true; };
+$('fab').onclick = () => $('chat').hidden ? openChat() : closeChat();
+$('close').onclick = closeChat;
+document.querySelectorAll('.openchat').forEach(b => b.onclick = openChat);
+if (wantsSupport) openChat();
 </script>
-</body>
-</html>
-      <div class="container">
-            <div class="logo-wrapper">
-                <!-- লোগো ফাইলটি index.html এর একই ফোল্ডারে logo.png নামে রাখুন -->
-                <div class="logo-glass-box">
-                    <img src="logo.png" alt="Money Planner Logo" class="app-logo" onerror="this.style.display='none'">
-                </div>
-                <h1 class="brand-title">
-                    <span class="brand-money">Money</span> <span class="brand-planner">Planner</span>
-                </h1>
-            </div>
-            <p class="tagline">আপনার দৈনন্দিন আয়-ব্যয়, সঞ্চয় এবং বাজেট পরিকল্পনার স্মার্ট ও সহজ সমাধান।</p>
-        </div>
-    </header>
-
-    <div class="container">
-
-        <!-- Top AdSense Banner Slot -->
-        <div class="ad-slot">
-            <!-- এখানে Google AdSense এর Responsive Ad কোড বসাবেন -->
-            <span>Advertisement Space (728x90 / Responsive)</span>
-        </div>
-
-        <!-- Latest Version Card -->
-        <section class="latest-card">
-            <span class="badge-latest">● সর্বশেষ ও নিরাপদ ভার্সন (Recommended)</span>
-            
-            <div class="version-header">
-                <div>
-                    <h2 class="version-title">Money Planner v1.2.0</h2>
-                    <span class="version-meta">প্রকাশের তারিখ: ১৬ ডিসেম্বর, ২০২৬ • সাইজ: ২৪.৫ MB • Android 7.0+</span>
-                </div>
-            </div>
-
-            <div class="recommendation-note">
-                <strong>কেন লেটেস্ট ভার্সন ব্যবহার করবেন?</strong> সর্বোত্তম পারফরম্যান্স ও নিরাপত্তার জন্য সবসময় লেটেস্ট ভার্সনটি ব্যবহার করুন। এতে পূর্বের সকল বাগ (Bug) সমাধান করা হয়েছে এবং কোনো ধরনের ল্যাগ বা সীমাবদ্ধতা ছাড়াই সব ফিচার সম্পূর্ণ সচল রয়েছে।
-            </div>
-
-            <!-- এখানে আপনার নতুন APK ফাইলের ডাউনলোড লিংক বসাবেন -->
-            <a href="downloads/MoneyPlanner-v1.2.0.apk" class="btn-download-primary" download>
-                <span>⬇ সরাসরি ডাউনলোড করুন (Latest APK)</span>
-            </a>
-        </section>
-
-        <!-- Changelog Section -->
-        <section class="section-box">
-            <h3 class="section-title">🚀 নতুন ভার্সনে কী কী থাকছে (Changelog)</h3>
-            <ul class="changelog-list">
-                <li><strong>উন্নত পারফরম্যান্স:</strong> অ্যাপের লোডিং স্পিড আগের চেয়ে অনেক দ্রুত করা হয়েছে এবং মেমোরি অপ্টিমাইজ করা হয়েছে।</li>
-                <li><strong>বাংলা পিডিএফ রিপোর্ট (Bangla PDF):</strong> মাসিক ও বাৎসরিক আয়-ব্যয়ের হিসাব এখন আরও নিখুঁত ফন্টে PDF আকারে এক্সপোর্ট করা যাবে।</li>
-                <li><strong>ক্লাউড সিঙ্ক ও ব্যাকআপ:</strong> Google এবং Facebook লগইনের মাধ্যমে ডেটা নিরাপদে সংরক্ষণ ও রিস্টোর করার সুবিধা।</li>
-                <li><strong>বাগ ফিক্সিং:</strong> পূর্ববর্তী ভার্সনের চার্ট ডিসপ্লে ও নোটিফিকেশন সংক্রান্ত ছোটখাটো ত্রুটিগুলো সম্পূর্ণ সমাধান করা হয়েছে।</li>
-            </ul>
-        </section>
-
-        <!-- About the App -->
-        <section class="section-box">
-            <h3 class="section-title">📱 অ্যাপ সম্পর্কে (About Money Planner)</h3>
-            <p class="app-desc">
-                <strong>Money Planner</strong> একটি আধুনিক পার্সোনাল ফাইন্যান্স ও বাজেট ম্যানেজমেন্ট অ্যাপ। এর মাধ্যমে আপনি প্রতিদিনের খরচ, আয়ের উৎস, সঞ্চয়ের লক্ষ্যমাত্রা এবং লেনদেনের বিস্তারিত হিসাব খুব সহজেই ট্র্যাক করতে পারবেন। আকর্ষণীয় গ্রাফ ও চার্টের সাহায্যে আপনার আর্থিক অবস্থা বিশ্লেষণ করুন এবং অপ্রয়োজনীয় খরচ কমিয়ে সঞ্চয় বৃদ্ধি করুন।
-            </p>
-        </section>
-
-        <!-- Old Versions Section -->
-        <section class="section-box">
-            <h3 class="section-title">🗂️ পুরনো ভার্সনসমূহ (Old Versions)</h3>
-
-            <!-- Old Version 1 -->
-            <div class="old-version-item">
-                <div class="old-version-top">
-                    <div>
-                        <span class="old-ver-name">Money Planner v1.1.0</span>
-                        <span class="old-ver-date">প্রকাশিত: ১০ নভেম্বর, ২০২৬ • সাইজ: ২৩.৮ MB</span>
-                    </div>
-                    <a href="downloads/MoneyPlanner-v1.1.0.apk" class="btn-download-old" download>ডাউনলোড v1.1.0</a>
-                </div>
-                <div class="old-warning-box">
-                    <strong>⚠️ সতর্কতা:</strong> এই পুরনো ভার্সনটি ১০০% কার্যকরী নয়। এটি ব্যবহার করলে অ্যাপে ল্যাগ (Lag) হতে পারে, বিভিন্ন বাগ (Bug) দেখা দিতে পারে এবং সার্ভার আপডেটের কারণে কিছু ফিচার সীমাবদ্ধ (Restricted) থাকতে পারে। ঝামেলা এড়াতে উপরের লেটেস্ট ভার্সনটি ব্যবহার করার পরামর্শ দেওয়া হচ্ছে।
-                </div>
-            </div>
-
-            <!-- Old Version 2 -->
-            <div class="old-version-item">
-                <div class="old-version-top">
-                    <div>
-                        <span class="old-ver-name">Money Planner v1.0.0 (Initial Release)</span>
-                        <span class="old-ver-date">প্রকাশিত: ১৫ অক্টোবর, ২০২৬ • সাইজ: ২২.১ MB</span>
-                    </div>
-                    <a href="downloads/MoneyPlanner-v1.0.0.apk" class="btn-download-old" download>ডাউনলোড v1.0.0</a>
-                </div>
-                <div class="old-warning-box">
-                    <strong>⚠️ সতর্কতা:</strong> এই পুরনো ভার্সনটি ১০০% কার্যকরী নয়। এটি ব্যবহার করলে অ্যাপে ল্যাগ (Lag) হতে পারে, বিভিন্ন বাগ (Bug) দেখা দিতে পারে এবং সার্ভার আপডেটের কারণে কিছু ফিচার সীমাবদ্ধ (Restricted) থাকতে পারে। ঝামেলা এড়াতে উপরের লেটেস্ট ভার্সনটি ব্যবহার করার পরামর্শ দেওয়া হচ্ছে।
-                </div>
-            </div>
-
-        </section>
-
-        <!-- Bottom AdSense Banner Slot -->
-        <div class="ad-slot">
-            <!-- এখানে দ্বিতীয় Google AdSense কোড বসাবেন -->
-            <span>Advertisement Space (Responsive Banner)</span>
-        </div>
-
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Money Planner. সর্বস্বত্ব সংরক্ষিত।</p>
-        </div>
-    </footer>
-
 </body>
 </html>
